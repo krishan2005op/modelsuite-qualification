@@ -82,29 +82,30 @@ const MyTasksList = ({ tasks, onRefresh }) => {
 
             {/* Actions */}
             <div className="flex items-center gap-2 shrink-0">
-              {(task.status === 'Claimed' || task.status === 'Submitted') && (
-                <button
-                  onClick={() => setSubmitTarget(task)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer border transition-all"
-                  style={{
-                    background: 'rgba(59,130,246,0.08)',
-                    color: '#60A5FA',
-                    borderColor: 'rgba(59,130,246,0.25)',
-                    fontFamily: 'Inter, sans-serif',
-                    transition: 'background 0.15s, border-color 0.15s',
-                  }}
-                  onMouseEnter={e => {
-                    e.currentTarget.style.background = 'rgba(59,130,246,0.16)';
-                    e.currentTarget.style.borderColor = 'rgba(59,130,246,0.4)';
-                  }}
-                  onMouseLeave={e => {
-                    e.currentTarget.style.background = 'rgba(59,130,246,0.08)';
-                    e.currentTarget.style.borderColor = 'rgba(59,130,246,0.25)';
-                  }}>
-                  <IconUpload />
-                  {task.status === 'Submitted' ? 'Re-submit' : 'Submit'}
-                </button>
-              )}
+              {task.status === 'Claimed' && (
+  <button
+    onClick={() => setSubmitTarget(task)}
+    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-semibold cursor-pointer border transition-all"
+    style={{
+      background: 'rgba(59,130,246,0.08)',
+      color: '#60A5FA',
+      borderColor: 'rgba(59,130,246,0.25)',
+      fontFamily: 'Inter, sans-serif',
+      transition: 'background 0.15s, border-color 0.15s',
+    }}
+    onMouseEnter={e => {
+      e.currentTarget.style.background = 'rgba(59,130,246,0.16)';
+      e.currentTarget.style.borderColor = 'rgba(59,130,246,0.4)';
+    }}
+    onMouseLeave={e => {
+      e.currentTarget.style.background = 'rgba(59,130,246,0.08)';
+      e.currentTarget.style.borderColor = 'rgba(59,130,246,0.25)';
+    }}
+  >
+    <IconUpload />
+    Submit
+  </button>
+)}
 
               {task.status ? (
                 <span

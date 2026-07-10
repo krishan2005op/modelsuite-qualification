@@ -18,21 +18,23 @@ const submitTask = async (req, res) => {
       ? `http://localhost:5000/uploads/${req.file.filename}`
       : req.body.fileUrl || null;
     // — no audit trail of re-submissions
-    let submission = await Submission.findOne({ taskId, talentId: req.user._id });
+    const existingSubmission = await Submission.findOne({
+      taskId,
+      talentId: req.user._id,
+    });
 
-    if (submission) {
-      // Overwrite: update in place
-      submission.fileUrl = fileUrl;
-      submission.notes = notes;
-      await submission.save();
-    } else {
-      submission = await Submission.create({
-        taskId,
-        talentId: req.user._id,
-        fileUrl,
-        notes,
+    if (existingSubmission) {
+      return res.status(409).json({
+        message: 'You have already submitted this task.',
       });
     }
+
+    const submission = await Submission.create({
+      taskId,
+      talentId: req.user._id,
+      fileUrl,
+      notes,
+    });
 
     // Update task status to Submitted
     await Task.findByIdAndUpdate(taskId, { status: 'Submitted' });
