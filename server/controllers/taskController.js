@@ -20,12 +20,26 @@ const validateDueDate = (dueDate) => {
 // @access Admin
 const getAllTasks = async (req, res) => {
   try {
+    const page = Math.max(parseInt(req.query.page) || 1, 1);
+    const limit = Math.max(parseInt(req.query.limit) || 10, 1);
+    const skip = (page - 1) * limit;
+
+    const totalTasks = await Task.countDocuments();
+
     const tasks = await Task.find({})
       .populate('assignedTo', 'name email')
       .populate('createdBy', 'name')
-      .sort({ createdAt: -1 });
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit);
 
-    res.json(tasks);
+    res.json({
+      tasks,
+      currentPage: page,
+      totalPages: Math.ceil(totalTasks / limit),
+      totalTasks,
+      limit,
+    });
   } catch (error) {
     res.status(500).json({ message: error.message });
   }

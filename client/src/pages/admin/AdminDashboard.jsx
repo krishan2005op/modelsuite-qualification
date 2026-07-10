@@ -21,23 +21,31 @@ const IconPlus = () => (
 );
 
 const AdminDashboard = () => {
-  const [tasks, setTasks]           = useState([]);
+  const [tasks, setTasks] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
+  const TASKS_PER_PAGE = 10;
   const [showCreate, setShowCreate] = useState(false);
   const [editTask, setEditTask]     = useState(null);
   const [search, setSearch]         = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
 
-  const loadTasks = async () => {
-    try {
-      const { data } = await fetchAllTasks();
-      setTasks(data);
-    } catch {
-      alert('Failed to load tasks');
-    }
+  const loadTasks = async (page = currentPage) => {
+  try {
+    const { data } = await fetchAllTasks(page, TASKS_PER_PAGE);
+
+    setTasks(data.tasks);
+    setCurrentPage(data.currentPage);
+    setTotalPages(data.totalPages);
+  } catch {
+    alert('Failed to load tasks');
+  }
   };
 
-  // eslint-disable-next-line
-  useEffect(() => { loadTasks(); }, []);
+  
+  useEffect(() => {
+    loadTasks(currentPage);
+  }, [currentPage]);
 
   const stats = {
     total:     tasks.length,
@@ -156,7 +164,53 @@ const AdminDashboard = () => {
             </div>
           </div>
 
-          <TasksTable tasks={filteredTasks} onEdit={setEditTask} onRefresh={loadTasks} />
+          <>
+  <TasksTable
+    tasks={filteredTasks}
+    onEdit={setEditTask}
+    onRefresh={() => loadTasks(currentPage)}
+  />
+
+  <div className="flex items-center justify-between mt-5">
+    <button
+      onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
+      disabled={currentPage === 1}
+      className="px-4 py-2 rounded-lg border text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+      style={{
+        borderColor: 'rgba(255,255,255,0.1)',
+        color: '#E5E2E1',
+        background: 'rgba(255,255,255,0.03)',
+      }}
+    >
+      ← Previous
+    </button>
+
+    <span
+      style={{
+        color: '#9CA3AF',
+        fontSize: '13px',
+        fontFamily: 'Inter, sans-serif',
+      }}
+    >
+      Page {currentPage} of {totalPages}
+    </span>
+
+    <button
+      onClick={() =>
+        setCurrentPage((prev) => Math.min(prev + 1, totalPages))
+      }
+      disabled={currentPage === totalPages}
+      className="px-4 py-2 rounded-lg border text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+      style={{
+        borderColor: 'rgba(255,255,255,0.1)',
+        color: '#E5E2E1',
+        background: 'rgba(255,255,255,0.03)',
+      }}
+    >
+      Next →
+    </button>
+  </div>
+</>
         </div>
       </main>
 
