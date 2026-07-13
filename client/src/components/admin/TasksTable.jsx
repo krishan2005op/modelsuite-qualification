@@ -66,7 +66,7 @@ const TasksTable = ({ tasks, onEdit, onRefresh }) => {
   }
 
   return (
-    <div className="overflow-x-auto">
+    <div className="overflow-x-auto" style={{maxWidth: '100%', WebkitOverflowScrolling: 'touch',}}>
       <table className="w-full border-collapse" style={{ fontSize: '13.5px' }}>
         <thead>
           <tr>
