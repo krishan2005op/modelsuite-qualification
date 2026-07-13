@@ -472,13 +472,21 @@ input, select, textarea {
   border: none;
   color: #4B5563;
   cursor: pointer;
-  padding: 6px;
+  padding: 8px 12px;
   border-radius: 7px;
+
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
+
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Inter', sans-serif;
+
   transition: color 0.15s ease-out, background 0.15s ease-out;
 }
+
 .logout-btn:hover {
   color: #EF4444;
   background: rgba(239,68,68,0.1);
